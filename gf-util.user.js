@@ -442,7 +442,33 @@
     applyDarkTheme(tDark.checked);
     tDark.onchange = (e) => { applyDarkTheme(e.target.checked); };
 
-    document.getElementById('t-font').onchange = (e) => document.body.style.fontFamily = e.target.value === 'default' ? '' : e.target.value;
+    // Умная смена шрифта (с принудительным применением и сохранением)
+    const customFontStyle = document.createElement('style');
+    document.head.appendChild(customFontStyle);
+
+    function applyFont(fontName) {
+        if (fontName === 'default') {
+            customFontStyle.textContent = '';
+            localStorage.removeItem('gfu_font');
+        } else {
+            // Применяем шрифт ко всему, кроме нашего окна (чтобы интерфейс не ломался)
+            customFontStyle.textContent = `
+                body *:not(#gfu-app):not(#gfu-app *) { 
+                    font-family: '${fontName}', sans-serif !important; 
+                }
+            `;
+            localStorage.setItem('gfu_font', fontName);
+        }
+    }
+
+    const fontSelect = document.getElementById('t-font');
+    const savedFont = localStorage.getItem('gfu_font') || 'default';
+    fontSelect.value = savedFont; // Восстанавливаем выбор в меню
+    applyFont(savedFont);          // Применяем шрифт при загрузке
+
+    fontSelect.onchange = (e) => { 
+        applyFont(e.target.value); 
+    };
     document.getElementById('t-bg').onchange = (e) => { document.body.style.background = e.target.value === 'default' ? '' : (e.target.value === 'dark' ? '#111' : 'linear-gradient(135deg, #1e1e2e, #0d1117)'); };
     document.getElementById('t-accent').onchange = (e) => { app.style.setProperty('--accent', e.target.value); localStorage.setItem('gfu_accent', e.target.value); };
     if (localStorage.getItem('gfu_accent')) app.style.setProperty('--accent', localStorage.getItem('gfu_accent'));
