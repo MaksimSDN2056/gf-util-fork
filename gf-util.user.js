@@ -163,7 +163,7 @@
     const app = document.createElement('div');
     app.id = 'gfu-app';
     app.innerHTML = `
-        <div class="titlebar" id="drag"><div>— gf.util v1.0.0 (Fork)</div><div class="controls"><span class="close" id="close">✕</span></div></div>
+        <div class="titlebar" id="drag"><div>— gf.util v1.0.2 (Fork)</div><div class="controls"><span class="close" id="close">✕</span></div></div>
         <div class="body">
             <div class="sidebar">
                 <div class="nav active" data-tab="home">Главная</div>
