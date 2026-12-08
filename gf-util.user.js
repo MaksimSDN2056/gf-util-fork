@@ -40,9 +40,9 @@
     styles.textContent = `
         /* Основное окно - эффект матового стекла */
         #gfu-app { 
-            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            position: fixed; inset: 0; margin: auto; /* <-- Идеальное центрирование */
             width: 620px; height: 460px; 
-            background: rgba(24, 24, 28, 0.85); /* Полупрозрачный темный */
+            background: rgba(24, 24, 28, 0.85);
             backdrop-filter: blur(16px); /* Размытие фона за окном */
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08); 
@@ -51,13 +51,13 @@
             display: none; flex-direction: column; 
             font: 13px 'Segoe UI', sans-serif; color: #e0e0e0; 
             z-index: 999999999; overflow: hidden; 
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.2s ease;
         }
         #gfu-app.active { display: flex; animation: fadeIn 0.2s ease; }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translate(-50%, -48%); }
-            to { opacity: 1; transform: translate(-50%, -50%); }
+         @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         /* Верхняя панель */
@@ -365,15 +365,22 @@
     document.getElementById('ai-send').onclick = sendAI;
     aiIn.onkeypress = (e) => { if (e.key === 'Enter') sendAI(); };
 
-        // Управление окном (Плавное перетаскивание)
+           // Управление окном (Плавное перетаскивание)
     const drag = document.getElementById('drag');
     let dragOk = false, startX, startY, currentX = 0, currentY = 0;
     
-    // Восстанавливаем позицию
+    // Очищаем старые координаты при обновлении скрипта, чтобы окно не улетало за экран
+    if (localStorage.getItem('gfu_ver') !== '1.0.1') {
+        localStorage.removeItem('gfu_x');
+        localStorage.removeItem('gfu_y');
+        localStorage.setItem('gfu_ver', '1.0.1');
+    }
+
+    // Восстанавливаем позицию (если есть)
     if (localStorage.getItem('gfu_x') && localStorage.getItem('gfu_y')) {
-        app.style.transform = `translate(${localStorage.getItem('gfu_x')}px, ${localStorage.getItem('gfu_y')}px)`;
-        currentX = parseInt(localStorage.getItem('gfu_x'));
-        currentY = parseInt(localStorage.getItem('gfu_y'));
+        currentX = parseInt(localStorage.getItem('gfu_x')) || 0;
+        currentY = parseInt(localStorage.getItem('gfu_y')) || 0;
+        app.style.transform = `translate(${currentX}px, ${currentY}px)`;
     }
 
     drag.onmousedown = (e) => {
@@ -381,7 +388,7 @@
         dragOk = true; 
         startX = e.clientX - currentX; 
         startY = e.clientY - currentY;
-        app.style.transition = 'none'; // Убираем анимацию на время перетаскивания
+        app.style.transition = 'none'; // Отключаем анимацию на время перетаскивания
     };
     
     document.onmousemove = (e) => { 
@@ -395,7 +402,7 @@
     document.onmouseup = () => { 
         if (dragOk) { 
             dragOk = false; 
-            app.style.transition = 'opacity 0.2s ease, transform 0.2s ease'; // Возвращаем анимацию
+            app.style.transition = 'opacity 0.2s ease'; // Возвращаем плавность
             localStorage.setItem('gfu_x', currentX); 
             localStorage.setItem('gfu_y', currentY); 
         } 
