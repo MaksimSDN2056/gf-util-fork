@@ -6,7 +6,7 @@
 ## 🚀 Как установить? (3 шага)
 
 1. **Установи Tampermonkey:** Если у тебя его ещё нет, скачай расширение для своего браузера: [Chrome](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo), [Firefox](https://addons.mozilla.org/ru/firefox/addon/tampermonkey/), [Edge](https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd).
-2. **Установи скрипт:** Нажми сюда 👉 **[📥 УСТАНОВИТЬ СКРИПТ](https://raw.githubusercontent.com/MaksimSDN2056/gf-util-fork/main/gf-util.user.js)** *(Ссылка заработает, как только ты загрузишь файл скрипта, см. ниже)*
+2. **Установи скрипт:** Нажми сюда 👉 **[📥 УСТАНОВИТЬ СКРИПТ](https://www.tampermonkey.net/script_installation.php#url=https://github.com/MaksimSDN2056/gf-util-fork/raw/refs/heads/main/gf-util.user.js)**
 3. **Готово!** Зайди на сайт `gofrag.ru` и нажми английскую клавишу **`P`**, чтобы открыть меню.
 
 ---
