@@ -334,6 +334,10 @@
                             <span><span class="status-dot" id="status-dark-dot"></span><span data-i18n="status_theme">Тёмная тема</span></span>
                             <span style="color:var(--text-muted)" id="status-dark-text" data-i18n="status_off">Выкл</span>
                         </div>
+                        <div class="status-row">
+                            <span><span class="status-dot dot-green"></span>Скриншот</span>
+                            <span style="color:var(--text-muted)">Клавиша L</span>
+                        </div>
                     </div>
 
                     <a href="https://github.com/MaksimSDN2056/gf-util-fork" target="_blank" class="bento-card github-link">
@@ -420,6 +424,9 @@
 
                 <div class="modal-body-content" id="stab-misc">
                     <div class="row"><span>Отправка по Enter</span><label class="switch"><input type="checkbox" id="m-enter"><span class="slider"></span></label></div>
+                    <button class="act-btn" id="btn-screenshot" style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        📸 Сделать скриншот (L)
+                    </button>
                 </div>
             </div>
         </div>
@@ -613,6 +620,10 @@
         if (e.key === 'Enter' && !e.shiftKey && mEnter.checked && document.activeElement.tagName === 'INPUT') {
             const form = document.activeElement.closest('form');
             if (form) form.querySelector('button[type="submit"]')?.click();
+            document.getElementById('btn-screenshot').onclick = () => {
+            document.getElementById('settings-modal').classList.remove('active');
+        takeSnip();
+    };
         }
     });
     document.getElementById('s-neon').onclick = () => { const img = document.querySelector('.user-cat-avatar img, .my-cat img'); if(img) { img.style.filter = 'hue-rotate(90deg) saturate(3)'; img.style.boxShadow = '0 0 15px #00ffcc'; } };
@@ -690,6 +701,11 @@
     document.onmouseup = () => { if (dragOk) { dragOk = false; app.style.transition = 'opacity 0.2s ease'; localStorage.setItem('gfu_x', currentX); localStorage.setItem('gfu_y', currentY); } };
 
     document.getElementById('close').onclick = () => app.classList.remove('active');
+    document.getElementById('btn-screenshot').onclick = () => {
+        document.getElementById('settings-modal').classList.remove('active');
+        setTimeout(() => { takeSnip(); }, 100);
+    };
+
     document.addEventListener('keydown', (e) => {
         if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
         if (e.code === 'KeyP') app.classList.toggle('active');
