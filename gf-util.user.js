@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         gf.util (Улучшенный форк)
 // @namespace    http://tampermonkey.net/
-// @version      1.0.0
+// @version      1.0.2
 // @description  Форк gf.util (основан на v27.2). Починена тёмная тема, ИИ переведён на Gemini.
 // @match        *://*.gofrag.ru/*
 // @grant        none
@@ -257,7 +257,7 @@
             const text = await (await fetch('https://raw.githubusercontent.com/MaksimSDN2056/gf-util-fork/main/gf-util.user.js')).text();
             const match = text.match(/@version\s+([\d.]+)/);
             const ver = match ? match[1] : "Неизвестно";
-            if (ver !== '1.0.0') {
+            if (ver !== '1.0.2') {
                 if (confirm(`Вышла версия v${ver}. Перейти на GitHub?`)) window.open('https://github.com/MaksimSDN2056/gf-util-fork', '_blank');
             } else showToast('У вас последняя версия!', '#a6e3a1');
         } catch { showToast('Ошибка сети', '#e81123'); }
@@ -365,15 +365,15 @@
     document.getElementById('ai-send').onclick = sendAI;
     aiIn.onkeypress = (e) => { if (e.key === 'Enter') sendAI(); };
 
-           // Управление окном (Плавное перетаскивание)
+              // Управление окном (Плавное перетаскивание)
     const drag = document.getElementById('drag');
     let dragOk = false, startX, startY, currentX = 0, currentY = 0;
     
-    // Очищаем старые координаты при обновлении скрипта, чтобы окно не улетало за экран
-    if (localStorage.getItem('gfu_ver') !== '1.0.1') {
+    // Очищаем старые координаты при обновлении скрипта
+    if (localStorage.getItem('gfu_ver') !== '1.0.2') {
         localStorage.removeItem('gfu_x');
         localStorage.removeItem('gfu_y');
-        localStorage.setItem('gfu_ver', '1.0.1');
+        localStorage.setItem('gfu_ver', '1.0.2');
     }
 
     // Восстанавливаем позицию (если есть)
@@ -388,7 +388,7 @@
         dragOk = true; 
         startX = e.clientX - currentX; 
         startY = e.clientY - currentY;
-        app.style.transition = 'none'; // Отключаем анимацию на время перетаскивания
+        app.style.transition = 'none';
     };
     
     document.onmousemove = (e) => { 
@@ -402,11 +402,20 @@
     document.onmouseup = () => { 
         if (dragOk) { 
             dragOk = false; 
-            app.style.transition = 'opacity 0.2s ease'; // Возвращаем плавность
+            app.style.transition = 'opacity 0.2s ease';
             localStorage.setItem('gfu_x', currentX); 
             localStorage.setItem('gfu_y', currentY); 
         } 
     };
+
+    // === ВОТ ЭТИ ДВЕ СТРОЧКИ Я СЛУЧАЙНО УДАЛИЛ РАНЬШЕ ===
+    document.getElementById('close').onclick = () => app.classList.remove('active');
+
+    document.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+        if (e.code === 'KeyP') app.classList.toggle('active');
+        if (e.code === 'KeyL') takeSnip();
+    });
 
     // Скриншот
     async function takeSnip() {
